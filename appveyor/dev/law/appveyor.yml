@@ -35,7 +35,7 @@ init:
       Set-Content $keyPath $key
       $env:GIT_SSH_COMMAND = "ssh -i '$($keyPath.Replace('\', '/'))' -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
       git ls-remote --exit-code --heads "git@github.com:$env:APPVEYOR_REPO_NAME.git" "merged/$env:APPVEYOR_REPO_BRANCH" | Out-Null
-      $merged = $LASTEXITCODE -eq 0
+      $merged = $LASTEXITCODE -eq 0 -and $env:APPVEYOR_REPO_BRANCH -like 'update/*'
       $global:LASTEXITCODE = 0
       Remove-Item Env:\GIT_SSH_COMMAND
       Remove-Item $keyPath
